@@ -2,8 +2,7 @@ import { userRepository } from "../repositories/userRepository.js";
 
 class UserService {
     getUsers() {
-        const users = userRepository.getAll();
-        return users;
+        return userRepository.getAll().map((user) => this.stripPassword(user));
     }
 
     search(search) {
@@ -11,7 +10,7 @@ class UserService {
         if (!item) {
             return null;
         }
-        return item;
+        return this.stripPassword(item);
     }
 
     createUser(data) {
@@ -22,8 +21,7 @@ class UserService {
             throw new Error("User already exists");
         }
 
-        data.id = userRepository.generateId();
-        return userRepository.create(data);
+        return this.stripPassword(created);
     }
 
     updateUser(id, dataToUpdate) {
@@ -35,7 +33,8 @@ class UserService {
             throw err;
         }
 
-        return userRepository.update(id, dataToUpdate);
+        const updated = userRepository.update(id, dataToUpdate);
+        return this.stripPassword(updated);
     }
 
     removeUser(id) {
@@ -48,6 +47,12 @@ class UserService {
         }
 
         userRepository.delete(id);
+        return { success: true };
+    }
+
+    stripPassword(user) {
+        const { password, ...safeUser } = user;
+        return safeUser;
     }
 }
 

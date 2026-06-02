@@ -22,7 +22,6 @@ const createUserValid = (req, res, next) => {
     } finally {
         next();
     }
-    c;
 };
 
 const updateUserValid = (req, res, next) => {

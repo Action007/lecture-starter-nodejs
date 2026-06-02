@@ -2,10 +2,10 @@ import { userService } from "./userService.js";
 
 class AuthService {
     login(userData) {
-        const user = userService.search(userData);
-        if (!user) {
-            const err = new Error("User not found");
-            err.status = 404;
+        const user = userService.search({ email: userData.email });
+        if (!user || user.password !== userData.password) {
+            const err = new Error("Invalid credentials");
+            err.status = 401;
             throw err;
         }
         return user;

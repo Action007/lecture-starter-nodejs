@@ -14,12 +14,12 @@ class FighterService {
     }
 
     createFighter(data) {
-        const fighter = fighterRepository.getOne({ name: data.name });
+        const all = fighterRepository.getAll();
+        const exists = all.find(
+            (fighter) => fighter.name.toLowerCase() === data.name.toLowerCase(),
+        );
+        if (exists) throw new Error("Fighter already exists");
 
-        if (fighter) {
-            throw new Error("Fighter already exists");
-        }
-        data.id = fighterRepository.generateId();
         return fighterRepository.create(data);
     }
 
@@ -45,6 +45,7 @@ class FighterService {
         }
 
         fighterRepository.delete(id);
+        return { success: true };
     }
 }
 
