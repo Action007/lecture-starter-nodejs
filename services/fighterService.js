@@ -13,35 +13,38 @@ class FighterService {
         return item;
     }
 
-    createUser(data) {
-        const userWithEmail = userRepository.getOne({ email: data.email });
-        const userWithPhone = userRepository.getOne({ phone: data.phone });
+    createFighter(data) {
+        const fighter = fighterRepository.getOne({ name: data.name });
 
-        if (userWithEmail || userWithPhone) {
-            throw new Error("User already exists");
+        if (fighter) {
+            throw new Error("Fighter already exists");
         }
-
-        return userRepository.create(data);
+        data.id = fighterRepository.generateId();
+        return fighterRepository.create(data);
     }
 
-    updateUser(id, dataToUpdate) {
-        const user = userRepository.getOne({ id });
+    updateFighter(id, dataToUpdate) {
+        const fighter = fighterRepository.getOne({ id });
 
-        if (!user) {
-            throw new Error("User not found");
+        if (!fighter) {
+            const err = Error("Fighter not found");
+            err.status = 404;
+            throw err;
         }
 
-        return userRepository.update(id, dataToUpdate);
+        return fighterRepository.update(id, dataToUpdate);
     }
 
-    removeUser(id) {
-        const user = userRepository.getOne({ id });
+    removeFighter(id) {
+        const fighter = fighterRepository.getOne({ id });
 
-        if (!user) {
-            throw new Error("User not found");
+        if (!fighter) {
+            const err = Error("Fighter not found");
+            err.status = 404;
+            throw err;
         }
 
-        userRepository.delete(id);
+        fighterRepository.delete(id);
     }
 }
 

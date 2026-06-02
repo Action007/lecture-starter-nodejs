@@ -15,34 +15,39 @@ class UserService {
     }
 
     createUser(data) {
-      const userWithEmail = userRepository.getOne({email: data.email});
-      const userWithPhone = userRepository.getOne({phone: data.phone});
+        const userWithEmail = userRepository.getOne({ email: data.email });
+        const userWithPhone = userRepository.getOne({ phone: data.phone });
 
-      if (userWithEmail || userWithPhone) {
-        throw new Error("User already exists");
-      }
+        if (userWithEmail || userWithPhone) {
+            throw new Error("User already exists");
+        }
 
-      return userRepository.create(data);
+        data.id = userRepository.generateId();
+        return userRepository.create(data);
     }
 
     updateUser(id, dataToUpdate) {
-      const user = userRepository.getOne({id});
+        const user = userRepository.getOne({ id });
 
-      if (!user) {
-        throw new Error("User not found");
-      }
+        if (!user) {
+            const err = Error("User not found");
+            err.status = 404;
+            throw err;
+        }
 
-      return userRepository.update(id, dataToUpdate);
+        return userRepository.update(id, dataToUpdate);
     }
 
     removeUser(id) {
-      const user = userRepository.getOne({id});
+        const user = userRepository.getOne({ id });
 
-      if (!user) {
-        throw new Error("User not found");
-      }
+        if (!user) {
+            const err = new Error("User not found");
+            err.status = 404;
+            throw err;
+        }
 
-      userRepository.delete(id);
+        userRepository.delete(id);
     }
 }
 
