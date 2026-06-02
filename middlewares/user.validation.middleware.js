@@ -17,9 +17,9 @@ const createUserValid = (req, res, next) => {
         email(body.email);
         phone(body.phone);
         password(body.password);
+        next();
     } catch (error) {
         res.err = error;
-    } finally {
         next();
     }
 };
@@ -37,9 +37,9 @@ const updateUserValid = (req, res, next) => {
         if (body.email) email(body.email);
         if (body.phone) phone(body.phone);
         if (body.password) password(body.password);
+        next();
     } catch (error) {
         res.err = error;
-    } finally {
         next();
     }
 };

@@ -10,7 +10,7 @@ class UserService {
         if (!item) {
             return null;
         }
-        return this.stripPassword(item);
+        return item;
     }
 
     createUser(data) {
@@ -21,6 +21,7 @@ class UserService {
             throw new Error("User already exists");
         }
 
+        const created = userRepository.create(data);
         return this.stripPassword(created);
     }
 

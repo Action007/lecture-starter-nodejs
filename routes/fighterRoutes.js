@@ -15,9 +15,8 @@ router.get(
             res.data = fighterService.getFighters();
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );
@@ -29,9 +28,8 @@ router.get(
             res.data = fighterService.getFighter({ id: req.params.id });
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );
@@ -40,13 +38,13 @@ router.post(
     "/",
     createFighterValid,
     (req, res, next) => {
+        if (res.err) return next();
         try {
             res.data = fighterService.createFighter(req.body);
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );
@@ -55,13 +53,13 @@ router.patch(
     "/:id",
     updateFighterValid,
     (req, res, next) => {
+        if (res.err) return next();
         try {
             res.data = fighterService.updateFighter(req.params.id, req.body);
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );
@@ -73,9 +71,8 @@ router.delete(
             res.data = fighterService.removeFighter(req.params.id);
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );

@@ -15,9 +15,8 @@ router.get(
             res.data = userService.getUsers();
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );
@@ -29,9 +28,8 @@ router.get(
             res.data = userService.search({ id: req.params.id });
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );
@@ -40,13 +38,13 @@ router.post(
     "/",
     createUserValid,
     (req, res, next) => {
+        if (res.err) return next();
         try {
             res.data = userService.createUser(req.body);
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );
@@ -55,13 +53,13 @@ router.patch(
     "/:id",
     updateUserValid,
     (req, res, next) => {
+        if (res.err) return next();
         try {
             res.data = userService.updateUser(req.params.id, req.body);
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );
@@ -73,9 +71,8 @@ router.delete(
             res.data = userService.removeUser(req.params.id);
         } catch (err) {
             res.err = err;
-        } finally {
-            next();
         }
+        next();
     },
     responseMiddleware,
 );

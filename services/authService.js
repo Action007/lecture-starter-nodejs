@@ -8,7 +8,8 @@ class AuthService {
             err.status = 401;
             throw err;
         }
-        return user;
+        const { password, ...safeUser } = user;
+        return safeUser;
     }
 }
 
